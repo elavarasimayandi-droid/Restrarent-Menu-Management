@@ -1,0 +1,41 @@
+package com.example.demo;
+
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.context.annotation.Bean;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import com.example.demo.Modal.User;
+import com.example.demo.Repository.UserRepository;
+
+@SpringBootApplication
+public class DemoApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+
+    @Bean
+    CommandLineRunner createAdmin(
+            UserRepository userRepository,
+            PasswordEncoder passwordEncoder) {
+
+        return args -> {
+            String adminUsername = "menuAdmin";
+
+            if (!userRepository.existsByUsername(adminUsername)) {
+
+                User admin = new User(
+                        adminUsername,
+                        passwordEncoder.encode("Menu@Admin2026"),
+                        "ADMIN"
+                );
+
+                userRepository.save(admin);
+
+                System.out.println("Restaurant admin created successfully!");
+            }
+        };
+    }
+}
