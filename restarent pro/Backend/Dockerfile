@@ -12,7 +12,7 @@ RUN mvn clean package -DskipTests -B
 # ---------- Stage 2: run the jar ----------
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /app/target/todo.jar app.jar
+COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8080
 
