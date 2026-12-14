@@ -1,9 +1,10 @@
 import axios from "axios";
-const [username, setUsername] = useState("");
-const [password, setPassword] = useState("");
-//const api = axios.create({ baseURL: "/api" });
-const API = import.meta.env.VITE_API_URL;
-axios.post(`${API}/api/auth/login`, { username, password })
+
+// Local: http://localhost:8080 (from .env), Production: your Render URL (from Vercel env var)
+const API_URL = import.meta.env.VITE_API_URL;
+
+const api = axios.create({ baseURL: `${API_URL}/api` });
+
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
