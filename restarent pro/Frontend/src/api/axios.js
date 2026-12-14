@@ -1,8 +1,9 @@
 import axios from "axios";
-
-const api = axios.create({ baseURL: "/api" });
-//const API = import.meta.env.VITE_API_URL;
-//axios.post(`${API}/api/auth/login`, { username, password })
+const [username, setUsername] = useState("");
+const [password, setPassword] = useState("");
+//const api = axios.create({ baseURL: "/api" });
+const API = import.meta.env.VITE_API_URL;
+axios.post(`${API}/api/auth/login`, { username, password })
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");
   if (token) {
